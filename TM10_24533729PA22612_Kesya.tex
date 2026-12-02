@@ -1,1 +1,328 @@
- 
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\gayasitasi}{ieee} % ieee | apa
+
+% ---------- Tata letak mengikuti contoh ----------
+\usepackage[a4paper,left=2cm,right=2cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[indonesian]{babel}
+\usepackage{csquotes}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\usepackage{longtable,array,booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{ulem}\normalem
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{2pt}
+\titlespacing*{\subsection}{0pt}{6pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\Urlmuskip=0mu plus 1mu\relax
+\setlist{nosep,leftmargin=1.6em}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\emergencystretch=3em
+
+% ---------- Makro ----------
+\newcommand{\akses}[1]{\par\smallskip Diakses #1}
+\newcommand{\daftarpustaka}[1]{%
+\subsection*{Daftar Pustaka}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+#1
+\end{enumerate}}
+\newcommand{\paper}[1]{\textit{#1}}
+
+\begin{document}
+\pagestyle{plain}
+
+\begingroup
+\centering
+{\large\textbf{Tugas Mandiri Sesi 10: Audit Sitasi dan Sintesis Literatur}}\par
+\endgroup
+\vspace{2pt}
+
+\begin{center}
+\begin{tabular}{@{}p{4.6cm}p{9cm}@{}}
+\toprule
+Nama & Kesya Izumi \\
+NIM & 24/533729/PA/22612 \\
+Kelas & KOM B \\
+Gaya sitasi yang didapat & IEEE \\
+Topik & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =========================================================================
+% BAGIAN 1
+% =========================================================================
+\section*{Bagian 1 \textperiodcentered{} Audit Daftar Pustaka}
+
+\subsection*{1.1 Tabel Audit}
+{\footnotesize\setstretch{1.05}
+\begin{longtable}{@{}P{0.7cm}P{4.1cm}P{4.7cm}P{4.0cm}@{}}
+\toprule
+\textbf{No} & \textbf{Kesalahan yang ditemukan} & \textbf{Bukti (URL/DOI + tanggal akses)} & \textbf{Tindakan: perbaiki / ganti / hapus} \\
+\midrule\endfirsthead
+\toprule
+\textbf{No} & \textbf{Kesalahan yang ditemukan} & \textbf{Bukti (URL/DOI + tanggal akses)} & \textbf{Tindakan: perbaiki / ganti / hapus} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+
+[1] & Tahun dan jenis publikasi tidak tepat. BERT diterbitkan dalam prosiding NAACL-HLT 2019, bukan hanya preprint arXiv 2018. &
+\url{https://aclanthology.org/N19-1423/}\akses{2 Desember 2026 pukul 21.04} &
+Perbaiki metadata ke publikasi konferensi 2019. \\[3pt]
+
+[2] & Tahun publikasi 2018 merupakan versi preprint. Artikel resmi diterbitkan dalam Communications of the ACM pada 2021. &
+\url{https://doi.org/10.1145/3458723}\akses{2 Desember 2026 pukul 21.07} &
+Gunakan versi jurnal 2021. \\[3pt]
+
+[3] & Judul standar ISO/IEC 25010:2011 tidak lengkap. Standar juga telah berstatus withdrawn sejak 4 Maret 2024. &
+\url{https://www.iso.org/standard/35733.html}\akses{2 Desember 2026 pukul 21.09} &
+Perbaiki judul dan cantumkan status standar. \\[3pt]
+
+[4] & Nama jurnal salah dicantumkan sebagai Nature. Publikasi sebenarnya terdapat dalam Complex Systems, volume 14, nomor 3, halaman 269--274. &
+\url{https://doi.org/10.25088/ComplexSystems.14.3.269}\akses{2 Desember 2026 pukul 21.13} &
+Perbaiki nama jurnal, volume, nomor, halaman, dan DOI. \\[3pt]
+
+[5] & Informasi prosiding belum lengkap, terutama volume PMLR dan halaman publikasi. &
+\url{https://proceedings.mlr.press/v81/buolamwini18a.html}\akses{2 Desember 2026 pukul 21.15} &
+Lengkapi metadata prosiding PMLR volume 81, halaman 77--91. \\[3pt]
+
+[6] & Dataset MovieLens 25M valid, tetapi entri belum mengikuti petunjuk sitasi dari GroupLens. &
+\url{https://files.grouplens.org/datasets/movielens/ml-25m-README.html}\akses{2 Desember 2026 pukul 21.19} &
+Ganti dengan paper Harper dan Konstan (2015). \\[3pt]
+
+[7] & ChatGPT merupakan produk nyata, tetapi halaman produknya tidak mendukung klaim akurasi LLM setara manusia dalam pelabelan sentimen. &
+\url{https://doi.org/10.1177/20531680241236239}\akses{2 Desember 2026 pukul 21.26} &
+Hapus atau ganti dengan penelitian Heseltine dan Clemm von Hohenberg (2024). \\[3pt]
+
+[8] & Judul artikel dan DOI tidak berhasil diverifikasi melalui penelusuran DOI dan pencarian judul persis. &
+\url{https://doi.org/10.1177/20531680241236239}\akses{2 Desember 2026 pukul 21.29} &
+Hapus dan jangan gunakan tanpa bukti sumber asli. \\
+\end{longtable}}
+
+\subsection*{1.2 Daftar Pustaka Perbaikan}
+\subsection*{Daftar Pustaka}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, ``BERT: Pre-training of deep bidirectional transformers for language understanding,'' in \paper{Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, Minneapolis, MN, USA, 2019, pp. 4171--4186, doi: 10.18653/v1/N19-1423.
+
+\item M. Heseltine and B. Clemm von Hohenberg, ``Large language models as a substitute for human experts in annotating political text,'' \paper{Research \& Politics}, vol. 11, no. 1, 2024, doi: 10.1177/20531680241236239.
+
+\item T. Gebru, J. Morgenstern, B. Vecchione, J. W. Vaughan, H. Wallach, H. Daum\'e III, and K. Crawford, ``Datasheets for datasets,'' \paper{Communications of the ACM}, vol. 64, no. 12, pp. 86--92, 2021, doi: 10.1145/3458723.
+
+\item M. V. Simkin and V. P. Roychowdhury, ``Read before you cite!,'' \paper{Complex Systems}, vol. 14, no. 3, pp. 269--274, 2003, doi: 10.25088/ComplexSystems.14.3.269.
+
+\item J. Buolamwini and T. Gebru, ``Gender shades: Intersectional accuracy disparities in commercial gender classification,'' in \paper{Proceedings of the 1st Conference on Fairness, Accountability and Transparency}, vol. 81, 2018, pp. 77--91.
+
+\item F. M. Harper and J. A. Konstan, ``The MovieLens datasets: History and context,'' \paper{ACM Transactions on Interactive Intelligent Systems}, vol. 5, no. 4, Art. no. 19, 2015, doi: 10.1145/2827872.
+\end{enumerate}
+
+\subsection*{1.3 Paragraf Perbaikan}
+Perkembangan pemrosesan bahasa alami didukung oleh kemajuan model berbasis transformer, salah satunya BERT yang diperkenalkan oleh Devlin et al. [1] melalui pendekatan pre-training dua arah untuk memahami konteks bahasa. Seiring perkembangan tersebut, Large Language Models (LLM) mulai dimanfaatkan untuk membantu anotasi teks secara otomatis. Heseltine dan Clemm von Hohenberg [7] menunjukkan bahwa GPT-4 mampu melakukan klasifikasi sentimen dengan akurasi 81,7\% dan 80,6\%, meskipun masih sedikit di bawah kesepakatan antarpelabel manusia sebesar 87,2\% pada penelitian teks politik. Selain kemampuan model, kualitas penelitian juga bergantung pada dokumentasi dataset yang memadai. Gebru et al. [2] mengusulkan Datasheets for Datasets untuk meningkatkan transparansi dan pemahaman terhadap karakteristik dataset. Di sisi lain, Simkin dan Roychowdhury [4] memperkirakan bahwa hanya sekitar 20\% pengutip suatu artikel benar-benar membaca sumber aslinya. Temuan tersebut menegaskan pentingnya validasi sumber, dokumentasi data, dan ketelitian dalam proses penelitian.
+
+% =========================================================================
+% BAGIAN 2
+% =========================================================================
+\section*{Bagian 2 \textperiodcentered{} Mengutip dari Sumber Anda Sendiri}
+
+\subsection*{2.1 Kutipan Langsung}
+``RVFL is a neural network model that enhances learning efficiency through randomization [24].'' [1, p. 6476]
+
+\subsection*{2.2 Parafrase}
+\textbf{Paragraf asli dari Sumber A [1, p. 6475]:}
+\begin{quote}
+\small
+The existing literature highlights a critical issue concerning DNN-based models: their extensive training duration and substantial resource (computational and data) requirements. Mitigating these challenges typically involves trade-offs, where attempts to reduce training time and simplify architecture can lead to compromized performance metrics. Consequently, there is a pressing need for innovative methodologies that can achieve comparable performance outcomes without the prolonged training periods and high computational demands traditionally associated with DNNs. This necessitates exploring novel framework and architectures that strike a balance between efficiency and efficacy in machine learning applications and improve the explainability of the models as well.
+\end{quote}
+
+\textbf{Hasil parafrase:}
+
+Muhammad et al. [1] menjelaskan bahwa penerapan Deep Neural Network (DNN) masih menghadapi kendala berupa durasi pelatihan yang panjang serta kebutuhan sumber daya komputasi dan data yang besar. Upaya untuk mengurangi waktu pelatihan maupun menyederhanakan arsitektur dapat menimbulkan kompromi terhadap performa model. Oleh karena itu, diperlukan pendekatan alternatif yang mampu menghasilkan kinerja prediksi yang sebanding dengan kebutuhan komputasi yang lebih rendah. Selain efisiensi, pendekatan tersebut juga perlu memperhatikan aspek interpretabilitas agar proses pengambilan keputusan oleh model dapat dipahami dengan lebih baik.
+
+\textbf{Perubahan struktur:}
+
+Paragraf asli diawali dengan menjelaskan kebutuhan komputasi DNN, kemudian membahas kompromi performa akibat optimasi, dan diakhiri dengan kebutuhan pendekatan alternatif. Pada parafrase, penjelasan tersebut disusun ulang menjadi permasalahan, dampak, dan kebutuhan solusi. Beberapa gagasan yang berkaitan dengan efisiensi digabungkan agar lebih ringkas, sementara aspek interpretabilitas tetap dipertahankan sebagai kebutuhan tambahan.
+
+\subsection*{2.3 Telusur Satu Klaim}
+\textbf{(a) Kalimat klaim di A dan nomor rujukannya}
+
+Pada bagian Introduction, halaman 6474, Sumber A menyatakan:
+\begin{quote}
+``Randomization-based methods introduce stochasticity into their training process, potentially reducing computational complexity and execution times while maintaining accuracy [8].''
+\end{quote}
+Klaim tersebut merujuk pada referensi [8], yaitu paper oleh Zhang dan Suganthan (2016) berjudul A Survey of Randomized Algorithms for Training Neural Networks.
+
+\textbf{(b) Di bagian atau halaman mana C membahasnya}
+
+Paper C: L. Zhang and P. N. Suganthan, ``A survey of randomized algorithms for training neural networks,'' Information Sciences, vol. 364--365, pp. 146--155, 2016, doi: 10.1016/j.ins.2016.01.039.
+\begin{enumerate}
+\item Bagian Abstract. Penulis menjelaskan bahwa metode pelatihan berbasis randomisasi dapat meningkatkan performa atau efisiensi jaringan saraf secara signifikan.
+\item Bagian Introduction. Penulis menjelaskan bahwa metode randomisasi dapat dilakukan dengan mengubah distribusi data, menetapkan sebagian parameter atau konfigurasi jaringan secara acak, maupun mengacak data input atau parameter selama proses pelatihan.
+\item Bagian 3, Random Vector Functional Link Neural Network. Penulis membahas RVFL sebagai salah satu pendekatan jaringan saraf berbasis randomisasi.
+\end{enumerate}
+
+\textbf{(c) Penilaian: Sebagian sesuai.}
+
+Paper C mendukung pernyataan bahwa metode berbasis randomisasi dapat meningkatkan efisiensi maupun performa jaringan saraf. Hal tersebut dijelaskan dalam abstrak dan bagian pendahuluan, terutama melalui penggunaan randomisasi pada distribusi data, parameter, dan konfigurasi jaringan. Namun, Paper C tidak menyatakan bahwa seluruh metode randomisasi selalu mampu mengurangi waktu komputasi sekaligus mempertahankan akurasi. Dengan demikian, klaim Sumber A memiliki dasar yang sesuai dengan pembahasan Paper C, tetapi pernyataan mengenai pengurangan kompleksitas komputasi dan waktu eksekusi sambil mempertahankan akurasi perlu dipahami sebagai potensi pendekatan, bukan hasil yang berlaku untuk semua metode randomisasi.
+
+\textbf{(d) Bagaimana saya akan mengutip klaim itu di tulisan saya sendiri?}
+
+Saya akan mengutip langsung Paper C, bukan menggunakan sitasi sekunder dari Paper A. Hal ini karena Paper C merupakan sumber asli yang membahas metode randomisasi dalam pelatihan jaringan saraf dan dapat diakses untuk diperiksa secara langsung. Dengan membaca sumber asli, saya dapat memahami konteks dan batasan temuannya sehingga tidak hanya mengandalkan interpretasi yang disampaikan oleh penulis Paper A.
+
+\subsection*{2.4 Satu Sumber Non-Paper}
+\textbf{(a) Identitas sumber}
+\begin{enumerate}[label=\arabic*.]
+\item Nama dataset: Heart Disease.
+\item Jenis sumber: Dataset.
+\item Pengembang: Andras Janosi, William Steinbrunn, Matthias Pfisterer, dan Robert Detrano.
+\item Organisasi: UCI Machine Learning Repository.
+\item Fungsi: Menyediakan data klinis untuk penelitian klasifikasi dan prediksi penyakit jantung. Dataset ini digunakan dalam Sumber A sebagai salah satu sumber data untuk eksperimen klasifikasi coronary artery disease.
+\end{enumerate}
+
+\textbf{(b) Entri daftar pustaka (IEEE)}
+
+[4] A. Janosi, W. Steinbrunn, M. Pfisterer, and R. Detrano, ``Heart Disease,'' UCI Machine Learning Repository, 1989. [Online]. Available: \url{https://doi.org/10.24432/C52P4X}.
+
+\textbf{(c) Petunjuk sitasi dari pembuat}
+
+Pada halaman resmi UCI Machine Learning Repository, tersedia bagian Citation yang mencantumkan format sitasi dataset secara langsung. UCI meminta pengguna mencantumkan nama penulis, tahun publikasi, judul dataset, nama repositori, dan DOI. Dataset ini juga menggunakan lisensi Creative Commons Attribution 4.0 International (CC BY 4.0), sehingga penggunaan dan adaptasi dataset diperbolehkan dengan tetap memberikan atribusi kepada pembuatnya.
+
+\subsection*{Daftar Pustaka}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item D. Muhammad, I. Ahmed, M. O. Ahmad, and M. Bendechache, ``Randomized Explainable Machine Learning Models for Efficient Medical Diagnosis,'' IEEE Journal of Biomedical and Health Informatics, vol. 29, no. 9, pp. 6474--6481, 2025, doi: 10.1109/JBHI.2024.3491593.
+\item M. A. Saleem, A. Javeed, W. Benjapolakul, W. Srisiri, S. Chaitusaney, and P. Kaewplung, ``Neural-XGBoost: A Hybrid Approach for Disaster Prediction and Management Using Machine Learning,'' IEEE Access, vol. 13, 2025, doi: 10.1109/ACCESS.2025.3569499.
+\item L. Zhang and P. N. Suganthan, ``A survey of randomized algorithms for training neural networks,'' Information Sciences, vol. 364--365, pp. 146--155, 2016, doi: 10.1016/j.ins.2016.01.039.
+\item A. Janosi, W. Steinbrunn, M. Pfisterer, and R. Detrano, ``Heart Disease,'' UCI Machine Learning Repository, 1989. [Online]. Available: \url{https://doi.org/10.24432/C52P4X}.
+\end{enumerate}
+
+% =========================================================================
+% BAGIAN 3
+% =========================================================================
+\section*{Bagian 3 \textperiodcentered{} Matriks dan Paragraf Sintesis}
+
+\subsection*{3.1 Lima Sumber}
+{\footnotesize\setstretch{1.05}
+\begin{longtable}{@{}P{0.8cm}P{6.2cm}P{4.0cm}P{1.0cm}@{}}
+\toprule
+\textbf{No.} & \textbf{Sumber} & \textbf{Jenis Publikasi} & \textbf{Tahun}\\
+\midrule\endfirsthead
+\toprule
+\textbf{No.} & \textbf{Sumber} & \textbf{Jenis Publikasi} & \textbf{Tahun}\\
+\midrule\endhead
+\bottomrule\endlastfoot
+1 & D. Muhammad et al., ``Randomized Explainable Machine Learning Models for Efficient Medical Diagnosis'' [1] & Jurnal, IEEE Journal of Biomedical and Health Informatics & 2025 \\[3pt]
+2 & D. Muhammad et al., ``Randomized Explainable Machine Learning Models for Efficient Medical Diagnosis'' [1] & Jurnal, IEEE Access & 2025 \\[3pt]
+3 & E. Stenwig et al., ``Comparative Analysis of Explainable Machine Learning Prediction Models for Hospital Mortality'' [3] & Jurnal, BMC Medical Research Methodology & 2022 \\[3pt]
+4 & H. W. Loh et al., ``Application of Explainable Artificial Intelligence for Healthcare: A Systematic Review of the Last Decade (2011--2022)'' [4] & Jurnal, Computer Methods and Programs in Biomedicine & 2022 \\[3pt]
+5 & F. Gabbay et al., ``A LIME-Based Explainable Machine Learning Model for Predicting the Severity Level of COVID-19 Diagnosed Patients'' [5] & Jurnal, Applied Sciences & 2021 \\
+\end{longtable}}
+
+\subsection*{3.2 Matriks Sintesis}
+{\scriptsize\setstretch{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}P{1.8cm}P{2.0cm}P{2.0cm}P{1.8cm}P{2.0cm}P{2.0cm}P{2.0cm}@{}}
+\toprule
+\textbf{Sumber} & \textbf{Masalah} & \textbf{Metode/Jenis Riset} & \textbf{Data} & \textbf{Hasil Utama} & \textbf{Keterbatasan} & \textbf{Kaitan dengan topik}\\
+\midrule\endfirsthead
+\toprule
+\textbf{Sumber} & \textbf{Masalah} & \textbf{Metode/Jenis Riset} & \textbf{Data} & \textbf{Hasil Utama} & \textbf{Keterbatasan} & \textbf{Kaitan dengan topik}\\
+\midrule\endhead
+\bottomrule\endlastfoot
+
+[1] Muhammad et al. (2025) &
+Model diagnosis medis membutuhkan komputasi tinggi dan sulit dijelaskan. &
+Eksperimen ELM, RVFL, DNN, SNN, RNN; LIME dan SHAP. &
+Dataset kanker genitourinari dan penyakit arteri koroner. &
+RVFL mencapai akurasi 88,29\% dan 81,64\% dengan waktu pelatihan relatif singkat. &
+Pengujian terbatas pada dua kasus dan dataset yang digunakan. &
+Menggabungkan efisiensi komputasi, akurasi, dan interpretabilitas model medis. \\[4pt]
+
+[2] Saleem et al. (2025) &
+Prediksi bencana menghadapi kompleksitas pola dan ketidakseimbangan kelas. &
+Model hybrid Neural-XGBoost dengan neural network, XGBoost, dan SMOTE. &
+Dataset EM-DAT untuk klasifikasi jenis bencana. &
+Akurasi 94,8\% dan rata-rata F1-score 0,95. &
+Satu dataset; belum mengintegrasikan data real-time dan XAI. &
+Menunjukkan potensi model hybrid untuk prediksi bencana berbasis data. \\[4pt]
+
+[3] Stenwig et al. (2022) &
+Model prediksi mortalitas sulit dipercaya karena proses prediksi tidak transparan. &
+Perbandingan RF, LR, AdaBoost, dan NB dengan SHAP. &
+eICU Collaborative Research Database. &
+Kemampuan diskriminasi model relatif serupa, tetapi kalibrasi dan pengaruh fitur berbeda. &
+Perbedaan model dan preprocessing memengaruhi interpretasi; validasi pada konteks lain diperlukan. &
+Menunjukkan pentingnya interpretabilitas dan evaluasi model dalam keputusan klinis. \\[4pt]
+
+[4] Loh et al. (2022) &
+Penerapan AI kesehatan membutuhkan model yang akurat sekaligus dapat dijelaskan. &
+Tinjauan sistematis terhadap 99 artikel jurnal Q1. &
+Literatur XAI bidang kesehatan periode 2011--2022. &
+Mengidentifikasi penggunaan SHAP, LIME, Grad-CAM, dan teknik XAI lainnya. &
+Area biosignal satu dimensi dan interpretasi catatan klinis masih kurang diteliti. &
+Memberikan gambaran tren, metode, serta celah penelitian XAI di kesehatan. \\[4pt]
+
+[5] Gabbay et al. (2021) &
+Tenaga medis membutuhkan prediksi tingkat keparahan COVID-19 yang mudah dipahami. &
+MLP dan decision tree dengan penjelasan LIME. &
+Lebih dari 50.000 rekam pasien COVID-19 dari Meksiko. &
+MLP mencapai akurasi hingga 80\%; model diintegrasikan ke aplikasi mobile. &
+Bergantung pada kualitas dataset dan belum memprediksi perubahan tingkat keparahan pasien. &
+Menunjukkan penerapan XAI untuk mendukung triase dan keputusan medis. \\
+\end{longtable}}
+
+\subsection*{3.3 Paragraf Sintesis}
+Penelitian machine learning pada domain kesehatan dan kebencanaan menunjukkan perkembangan dalam meningkatkan akurasi prediksi sekaligus mendukung pengambilan keputusan. Pada domain kesehatan, Muhammad et al. [1] mengembangkan model ELM dan RVFL yang dipadukan dengan LIME dan SHAP untuk menghasilkan diagnosis medis yang lebih efisien dan dapat dijelaskan. Sementara itu, Gabbay et al. [5] menerapkan MLP dan decision tree dengan LIME untuk memprediksi tingkat keparahan COVID-19 serta mengintegrasikannya ke aplikasi mobile. Kedua penelitian tersebut memperlihatkan bahwa kemampuan prediksi perlu dilengkapi penjelasan agar hasil model lebih mudah dimanfaatkan oleh tenaga medis. Hal ini sejalan dengan Stenwig et al. [3] yang menunjukkan bahwa model dengan kemampuan diskriminasi serupa dapat menghasilkan kalibrasi dan interpretasi kontribusi fitur yang berbeda. Pada tingkat tinjauan literatur, Loh et al. [4] mengidentifikasi beragam teknik XAI, seperti SHAP, LIME, dan Grad-CAM, sekaligus menemukan area kesehatan yang masih membutuhkan perhatian penelitian. Di luar kesehatan, Saleem et al. [2] mengembangkan Neural-XGBoost untuk klasifikasi bencana dan memperoleh akurasi 94,8\%, tetapi penelitian tersebut belum mengintegrasikan metode XAI maupun data real-time. Secara umum, penelitian terdahulu memperlihatkan dua kebutuhan utama, yaitu peningkatan performa komputasi dan transparansi hasil prediksi. Namun, masih terdapat ruang penelitian untuk mengevaluasi efisiensi komputasi, performa prediksi, dan kualitas penjelasan secara bersamaan pada dataset yang beragam, termasuk data real-time atau multimodal. Dengan demikian, penelitian lanjutan dapat berfokus pada pengembangan model yang tidak hanya akurat dan efisien, tetapi juga menghasilkan penjelasan yang relevan untuk mendukung keputusan pada kondisi nyata.
+
+\subsection*{3.4 Refleksi}
+Kolom Keterbatasan paling membantu dalam menemukan celah penelitian karena menunjukkan aspek yang belum diselesaikan oleh setiap studi. Dari kolom tersebut terlihat bahwa beberapa penelitian masih terbatas pada dataset tertentu, belum menggunakan data real-time atau multimodal, dan belum menggabungkan evaluasi performa dengan interpretabilitas. Perbandingan keterbatasan antarsumber membantu mengidentifikasi peluang penelitian yang lebih spesifik, yaitu pengembangan model yang menguji efisiensi, akurasi, dan kualitas penjelasan secara bersamaan.
+
+% =========================================================================
+% BAGIAN 4
+% =========================================================================
+\newpage
+\section*{Bagian 4 \textperiodcentered{} Bukti Proses dan Pernyataan AI}
+\begin{enumerate}
+\item Berkas Bibliografi
+
+Berkas \texttt{TM10\_24533729PA22612\_Kesya.bib} memuat seluruh sumber unik yang digunakan pada Bagian 1--3. Entri duplikat digabungkan sehingga setiap sumber hanya dicantumkan satu kali. Berkas ini disiapkan untuk diimpor ke Zotero sebagai reference manager.
+
+\item Bukti Gaya Sitasi IEEE dan APA 7
+
+Dua tangkapan layar berikut memperlihatkan paragraf perbaikan yang sama dengan penerapan gaya sitasi berbeda melalui reference manager.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{ieee.png}
+    \caption{Gaya IEEE (ieee.png)}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{apa.png}
+    \caption{Gaya APA (apa.png)}
+    \label{fig:placeholder}
+\end{figure}
+
+\item Riwayat Versi
+
+Riwayat perubahan dokumen dikelola menggunakan GitHub. Tautan repositori: \url{https://github.com/kesyazm/metopen-TM10}
+
+\item Pernyataan Penggunaan AI
+
+Saya menggunakan ChatGPT (GPT-6) sebagai alat bantu dalam proses pengerjaan tugas ini. AI digunakan untuk membantu penyusunan dan perapian bahasa, pengorganisasian struktur laporan, penyusunan paragraf sintesis, serta penyiapan format LaTeX dan berkas bibliografi pada Bagian 1--3. AI juga digunakan untuk membantu merumuskan parafrase dan menjaga konsistensi gaya penulisan. Pemeriksaan akhir terhadap keakuratan informasi, kesesuaian isi dengan sumber asli, metadata referensi, nomor halaman, DOI, dan hasil penelusuran sumber tetap menjadi tanggung jawab saya sebagai penulis.
+\end{enumerate}
+
+\end{document}
